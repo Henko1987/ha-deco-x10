@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deco X10</title>
+<style>
+:root{
+  --bg:#f2f5f4; --panel:#ffffff; --ink:#18262c; --muted:#5d6e75; --line:#d9e1e2;
+  --accent:#0d7a86; --accent-ink:#ffffff; --on:#238a52; --off:#9aa8ad; --new:#b87b0a;
+  --ha:#0d7a86; --ext:#6b5bb5; --row:#f7faf9;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10191d; --panel:#172329; --ink:#e4edef; --muted:#93a5ab; --line:#2a3b42;
+        --accent:#3cc0cf; --accent-ink:#06262b; --on:#4fd186; --off:#5f7178; --new:#e2a93b;
+        --ha:#3cc0cf; --ext:#a99cf0; --row:#1b2a31;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--muted)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:18px 24px 0}
+h1{font-size:20px;margin:0;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13px}
+.spacer{flex:1}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav{display:flex;gap:4px;padding:12px 24px 0;border-bottom:1px solid var(--line)}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 14px;color:var(--muted)}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+main{padding:20px 24px 80px;max-width:1180px}
+.banner{border-left:4px solid var(--accent);background:var(--panel);padding:14px 16px;margin-bottom:18px;border-radius:0 6px 6px 0}
+.banner.err{border-color:#c0392b}
+.banner h2{margin:0 0 4px;font-size:16px}
+.banner p{margin:0;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tools input[type=search]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);min-width:200px}
+.tools label{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:14px}
+.counts{color:var(--muted);font-size:14px}
+.counts b{color:var(--ink)}
+.wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th{font-weight:600;text-align:left;padding:10px 12px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--row)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--off)}
+.dot.on{background:var(--on);box-shadow:0 0 0 3px color-mix(in srgb,var(--on) 25%,transparent)}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.badge.ha{color:var(--ha)} .badge.ext{color:var(--ext)} .badge.new{color:var(--new)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+input.alias{font:inherit;width:100%;min-width:140px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.footbar{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;padding:12px 24px;background:var(--panel);border-top:1px solid var(--line)}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;max-width:560px;display:grid;gap:16px}
+.form label.f{display:grid;gap:4px;font-weight:600;font-size:14px}
+.form label.f small{font-weight:400;color:var(--muted)}
+.form input[type=text],.form input[type=password],.form input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.form details{border-top:1px solid var(--line);padding-top:12px}
+.form summary{cursor:pointer;font-weight:600}
+.form .grid{display:grid;gap:14px;margin-top:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.result{font-size:14px}.result.ok{color:var(--on)}.result.bad{color:#c0392b}
+@media (max-width:600px){header,nav,main{padding-left:14px;padding-right:14px}.footbar{padding:10px 14px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Dispositivos del Deco X10</h1>
+    <div class="sub" id="meta">Cargando…</div>
+  </div>
+  <div class="spacer"></div>
+  <button id="rescan">Reescanear</button>
+</header>
+<nav role="tablist">
+  <button role="tab" id="t-devices" aria-selected="false">Dispositivos</button>
+  <button role="tab" id="t-manage" aria-selected="false">Elegir para Home Assistant</button>
+  <button role="tab" id="t-settings" aria-selected="false">Ajustes</button>
+</nav>
+<main id="view"></main>
+<div class="footbar" id="foot" hidden>
+  <button class="primary" id="apply">Guardar selección</button>
+  <span class="sub" id="foot-msg"></span>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st = {devices: [], setup_done: false};
+let pending = {};            // cambios sin guardar: mac -> {selected, alias}
+let tab = null;
+const f = {q: "", onlyOnline: false, onlyHA: false};
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  if (!r.ok) {
+    const t = await r.text(); let m = t;
+    try { m = JSON.parse(t).error || t; } catch {}
+    throw new Error(m || r.status);
+  }
+  return r.json();
+}
+const eff = d => ({selected: d.selected, alias: d.alias, ...(pending[d.mac] || {})});
+const dirty = () => Object.keys(pending).length > 0;
+const speed = v => v >= 1024 ? (v / 1024).toFixed(1) + " MB/s" : v + " kB/s";
+const ago = ts => {
+  if (!ts) return "nunca";
+  const s = Math.max(0, Date.now() / 1000 - ts);
+  return s < 90 ? "hace un momento" : s < 5400 ? `hace ${Math.round(s/60)} min` : s < 129600 ? `hace ${Math.round(s/3600)} h` : `hace ${Math.round(s/86400)} d`;
+};
+
+function badges(d) {
+  if (d.published) return '<span class="badge ha">En Home Assistant</span>';
+  if (d.external) return '<span class="badge ext" title="Ya existe un device_tracker con esta MAC">Ya en HA (otra integración)</span>';
+  if (st.setup_done && !d.reviewed) return '<span class="badge new">Nuevo</span>';
+  return "";
+}
+
+function renderMeta() {
+  if (!st.configured) { $("#meta").textContent = "Falta conectar con tu Deco"; return; }
+  const on = st.devices.filter(d => d.online).length;
+  const parts = [`${on} conectados de ${st.devices.length}`];
+  if (st.last_scan) parts.push("último escaneo " + ago(st.last_scan));
+  parts.push(st.mqtt_connected ? "MQTT conectado" : "MQTT sin conexión");
+  $("#meta").textContent = parts.join(" · ");
+}
+
+function renderDevices() {
+  let list = st.devices.filter(d =>
+    (!f.onlyOnline || d.online) && (!f.onlyHA || d.published) &&
+    (d.name + d.mac + d.ip + d.network).toLowerCase().includes(f.q.toLowerCase()));
+  list.sort((a, b) => b.online - a.online || a.name.localeCompare(b.name));
+  const rows = list.map(d => `<tr>
+    <td><span class="dot ${d.online ? "on" : ""}"></span>${d.online ? "Conectado" : "Desconectado"}</td>
+    <td>${esc(d.name)}<br><span class="mono">${esc(d.mac)}</span></td>
+    <td>${esc(d.network)}</td>
+    <td>${esc(d.band)}<br><span class="mono">${esc(d.deco_node)}</span></td>
+    <td class="num">${d.online ? "↓ " + speed(d.rx_kBps) : "—"}</td>
+    <td class="num">${d.online ? "↑ " + speed(d.tx_kBps) : "—"}</td>
+    <td class="num mono">${esc(d.ip) || "—"}</td>
+    <td>${badges(d) || '<span class="sub">No publicado</span>'}</td></tr>`).join("");
+  $("#view").innerHTML = `
+    <div class="tools">
+      <input type="search" id="q" placeholder="Buscar por nombre, MAC, IP o red" value="${esc(f.q)}">
+      <label><input type="checkbox" id="fo" ${f.onlyOnline ? "checked" : ""}> Solo conectados</label>
+      <label><input type="checkbox" id="fh" ${f.onlyHA ? "checked" : ""}> Solo en Home Assistant</label>
+    </div>
+    <div class="wrap"><table>
+      <thead><tr><th>Enlace</th><th>Dispositivo</th><th>Red</th><th>Conexión y nodo</th><th>Recepción (RX)</th><th>Transmisión (TX)</th><th>IP</th><th>Home Assistant</th></tr></thead>
+      <tbody>${rows || ""}</tbody></table>
+      ${rows ? "" : '<div class="empty">Ningún dispositivo coincide con el filtro.</div>'}
+    </div>
+    <p class="sub">RX y TX son el tráfico actual del dispositivo según el Deco (no la velocidad de negociación del enlace).</p>`;
+  $("#q").oninput = e => { f.q = e.target.value; renderDevices(); $("#q").focus(); $("#q").setSelectionRange(f.q.length, f.q.length); };
+  $("#fo").onchange = e => { f.onlyOnline = e.target.checked; renderDevices(); };
+  $("#fh").onchange = e => { f.onlyHA = e.target.checked; renderDevices(); };
+}
+
+function renderManage() {
+  const list = [...st.devices].sort((a, b) =>
+    (st.setup_done ? (!a.reviewed) - (!b.reviewed) : 0) || b.online - a.online || a.name.localeCompare(b.name));
+  const first = !st.setup_done;
+  const newCount = st.devices.filter(d => !d.reviewed).length;
+  const sel = st.devices.filter(d => eff(d).selected).length;
+  const rows = list.map(d => {
+    const e = eff(d);
+    return `<tr>
+      <td><input type="checkbox" data-mac="${esc(d.mac)}" class="sel" ${e.selected ? "checked" : ""} aria-label="Publicar ${esc(d.name)}"></td>
+      <td><span class="dot ${d.online ? "on" : ""}"></span>${esc(d.device_name)}<br><span class="mono">${esc(d.mac)} · ${esc(d.network)}</span></td>
+      <td><input class="alias" data-mac="${esc(d.mac)}" value="${esc(e.alias)}" placeholder="${esc(d.device_name)}" aria-label="Nombre en Home Assistant"></td>
+      <td>${badges(d)}</td></tr>`;
+  }).join("");
+  $("#view").innerHTML = `
+    ${first ? `<div class="banner"><h2>Primera configuración</h2><p>Marca los dispositivos que quieres ver en Home Assistant (por ejemplo, los móviles de la familia para saber quién está en casa). Podrás cambiarlo cuando quieras desde esta pestaña.</p></div>`
+      : newCount ? `<div class="banner"><h2>${newCount} dispositivo${newCount > 1 ? "s" : ""} nuevo${newCount > 1 ? "s" : ""}</h2><p>El Deco ha visto dispositivos que aún no has revisado. Están arriba del todo.</p></div>` : ""}
+    <div class="tools">
+      <button id="all-on">Marcar los conectados</button>
+      <button id="none">Quitar todos</button>
+      <span class="counts"><b>${sel}</b> seleccionados de ${st.devices.length}</span>
+    </div>
+    <div class="wrap"><table>
+      <thead><tr><th style="width:44px"></th><th>Dispositivo</th><th>Nombre en Home Assistant</th><th>Estado</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+      ${rows ? "" : '<div class="empty">Todavía no hay dispositivos. Pulsa Reescanear.</div>'}
+    </div>`;
+  document.querySelectorAll(".sel").forEach(el => el.onchange = () => setP(el.dataset.mac, {selected: el.checked}));
+  document.querySelectorAll(".alias").forEach(el => el.oninput = () => setP(el.dataset.mac, {alias: el.value}, true));
+  $("#all-on").onclick = () => { st.devices.filter(d => d.online).forEach(d => setP(d.mac, {selected: true}, true)); renderManage(); };
+  $("#none").onclick = () => { st.devices.forEach(d => setP(d.mac, {selected: false}, true)); renderManage(); };
+}
+
+function setP(mac, patch, silent) {
+  const d = st.devices.find(x => x.mac === mac);
+  const next = {...eff(d), ...patch};
+  if (next.selected === d.selected && next.alias === d.alias) delete pending[mac]; else pending[mac] = next;
+  updateFoot();
+  if (!silent) { const c = document.querySelector(".counts b"); if (c) c.textContent = st.devices.filter(x => eff(x).selected).length; }
+}
+
+function updateFoot() {
+  const show = tab === "manage";
+  $("#foot").hidden = !show;
+  $("#apply").disabled = st.setup_done && !dirty();
+  $("#apply").textContent = st.setup_done ? "Guardar cambios" : "Guardar y publicar en Home Assistant";
+  $("#foot-msg").textContent = dirty() ? "Hay cambios sin guardar" : "";
+}
+
+let cfg = null;
+const post = body => ({method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+
+async function renderSettings() {
+  if (!cfg) { try { cfg = await api("api/settings"); } catch { cfg = {}; } }
+  const first = !st.configured;
+  const num = (id, label, hint, v, min, max) => `<label class="f">${label}<small>${hint}</small><input type="number" id="${id}" value="${esc(v)}" min="${min}" max="${max}"></label>`;
+  const txt = (id, label, hint, v, ph) => `<label class="f">${label}<small>${hint}</small><input type="text" id="${id}" value="${esc(v)}" placeholder="${esc(ph || "")}"></label>`;
+  $("#view").innerHTML = `
+    ${first ? `<div class="banner"><h2>Paso 1 de 2: conecta con tu Deco</h2><p>Indica la IP del Deco principal y su contraseña de administración. En el paso 2 elegirás qué dispositivos quieres en Home Assistant.</p></div>` : ""}
+    ${st.error && !first ? `<div class="banner err"><h2>Sin datos del Deco</h2><p>${esc(st.error)}</p></div>` : ""}
+    <div class="form">
+      <label class="f">IP del Deco principal<small>Ejemplo: 192.168.0.1. Es el Deco conectado al router.</small>
+        <input type="text" id="s-host" value="${esc(cfg.deco_host)}" placeholder="192.168.0.1" autocomplete="off"></label>
+      <label class="f">Contraseña de administración<small>La que usas para entrar en la app Deco (tu contraseña de TP-Link ID). Si falla, prueba la contraseña local del Deco.</small>
+        <input type="password" id="s-pass" placeholder="${cfg.has_password ? "Guardada: déjalo vacío para mantenerla" : ""}" autocomplete="new-password"></label>
+      <details><summary>Opciones avanzadas</summary><div class="grid">
+        ${num("s-int", "Intervalo de escaneo (segundos)", "Cada cuánto se consulta al Deco.", cfg.scan_interval ?? 30, 10, 600)}
+        ${num("s-delay", "Retraso para marcar «fuera de casa» (segundos)", "Evita falsos «fuera» cuando el móvil duerme el WiFi.", cfg.not_home_delay ?? 120, 0, 3600)}
+        ${txt("s-ssid-main", "Nombre de tu WiFi principal", "Opcional. Se muestra en lugar de «Principal».", cfg.ssid_main)}
+        ${txt("s-ssid-guest", "Nombre de tu WiFi de invitados", "Opcional.", cfg.ssid_guest)}
+        ${txt("s-ssid-iot", "Nombre de tu WiFi IoT", "Opcional.", cfg.ssid_iot)}
+        ${txt("s-prefix", "Prefijo de MQTT Discovery", "Solo cámbialo si lo modificaste en Home Assistant.", cfg.discovery_prefix ?? "homeassistant")}
+      </div></details>
+      <div class="actions">
+        <button id="s-test">Probar conexión</button>
+        <button class="primary" id="s-save">${first ? "Guardar y continuar" : "Guardar ajustes"}</button>
+        <span class="result" id="s-res" role="status"></span>
+      </div>
+    </div>`;
+  const body = () => ({deco_host: $("#s-host").value, deco_password: $("#s-pass").value,
+    scan_interval: $("#s-int").value, not_home_delay: $("#s-delay").value, discovery_prefix: $("#s-prefix").value,
+    ssid_main: $("#s-ssid-main").value, ssid_guest: $("#s-ssid-guest").value, ssid_iot: $("#s-ssid-iot").value});
+  const say = (ok, msg) => { const r = $("#s-res"); r.className = "result " + (ok ? "ok" : "bad"); r.textContent = msg; };
+  $("#s-test").onclick = async () => {
+    const r = $("#s-res"); r.className = "result"; r.textContent = "Probando…";
+    try { const o = await api("api/test", post(body())); say(o.ok, o.message); } catch (e) { say(false, e.message); }
+  };
+  $("#s-save").onclick = async () => {
+    const r = $("#s-res"); r.className = "result"; r.textContent = "Guardando y conectando con el Deco…";
+    $("#s-save").disabled = true;
+    try {
+      st = await api("api/settings", post(body())); cfg = null;
+      if (!st.error) tab = st.setup_done ? "devices" : "manage";
+      await render();
+      if (st.error) say(false, "Guardado, pero no se pudo leer el Deco: " + st.error);
+    } catch (e) { say(false, e.message); $("#s-save").disabled = false; }
+  };
+}
+
+async function render() {
+  renderMeta();
+  if (tab === null) tab = !st.configured ? "settings" : st.setup_done ? "devices" : "manage";
+  if (!st.configured) tab = "settings";
+  else if (!st.setup_done && tab === "devices") tab = "manage";
+  $("#t-devices").disabled = !st.setup_done;
+  $("#t-manage").disabled = !st.configured;
+  for (const t of ["devices", "manage", "settings"]) $("#t-" + t).setAttribute("aria-selected", tab === t);
+  await ({devices: renderDevices, manage: renderManage, settings: renderSettings}[tab])();
+  if (st.error && st.configured && tab !== "settings")
+    $("#view").insertAdjacentHTML("afterbegin", `<div class="banner err"><h2>Sin datos del Deco</h2><p>${esc(st.error)}</p></div>`);
+  updateFoot();
+}
+
+async function load() {
+  try {
+    st = await api("api/status");
+    const editing = tab === "settings" || (document.activeElement && document.activeElement.tagName === "INPUT");
+    if (editing && tab !== null) renderMeta(); else render();
+  } catch (e) { $("#meta").textContent = "Sin conexión con la app: " + e.message; }
+}
+
+$("#t-devices").onclick = () => { tab = "devices"; render(); };
+$("#t-manage").onclick = () => { tab = "manage"; render(); };
+$("#t-settings").onclick = () => { tab = "settings"; cfg = null; render(); };
+$("#rescan").onclick = async () => {
+  const b = $("#rescan"); b.disabled = true; b.textContent = "Escaneando…";
+  try { st = await api("api/rescan", {method: "POST"}); render(); } catch (e) { alert("Error al reescanear: " + e.message); }
+  b.disabled = false; b.textContent = "Reescanear";
+};
+$("#apply").onclick = async () => {
+  const items = st.devices.map(d => ({mac: d.mac, ...eff(d)}));
+  $("#apply").disabled = true;
+  try {
+    st = await api("api/apply", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({devices: items})});
+    pending = {}; tab = "devices"; render();
+  } catch (e) { alert("No se pudo guardar: " + e.message); updateFoot(); }
+};
+
+load();
+setInterval(load, 15000);
+</script>
+</body>
+</html>
