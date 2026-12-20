@@ -1,6 +1,6 @@
 # Deco X10 Presence para Home Assistant
 
-[![Añadir repositorio a mi Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FTU_USUARIO%2Fha-deco-x10)
+[![Añadir repositorio a mi Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FHenko1987%2Fha-deco-x10)
 
 App (add-on) para Home Assistant que lee los dispositivos conectados a tu **TP-Link Deco X10** y los publica como entidades: presencia (`device_tracker`), estado del enlace, red, banda, nodo Deco y tráfico de recepción y transmisión. Sirve, por ejemplo, para saber si un móvil está en casa.
 
