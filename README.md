@@ -4,7 +4,7 @@
 
 App (add-on) para Home Assistant que lee los dispositivos conectados a tu **TP-Link Deco X10** y los publica como entidades: presencia (`device_tracker`), estado del enlace, red, banda, nodo Deco y tráfico de recepción y transmisión. Sirve, por ejemplo, para saber si un móvil está en casa.
 
-> **Estado:** experimental. Usa la API local no oficial del Deco. Si algo falla con tu modelo o firmware, abre un *issue* con el log de la app.
+> **Estado:** experimental. Usa la API local no oficial del Deco.
 
 ## Qué hace
 
@@ -18,7 +18,7 @@ App (add-on) para Home Assistant que lee los dispositivos conectados a tu **TP-L
 
 1. Pulsa el botón de arriba, o en Home Assistant ve a **Ajustes → Add-ons (Apps) → Tienda → ⋮ → Repositorios** y añade:
    ```
-   https://github.com/TU_USUARIO/ha-deco-x10
+   https://github.com/Henko1987/ha-deco-x10
    ```
 2. Instala **Deco X10 Presence** desde la tienda e inícialo.
 3. Ábrelo desde la barra lateral (**Deco X10**) y sigue el asistente.
@@ -98,4 +98,4 @@ Proyecto independiente, sin relación con TP-Link ni con Home Assistant. Se ofre
 
 ## Licencia
 
-MIT. Añade un archivo `LICENSE` con tu nombre antes de publicar.
+MIT.
